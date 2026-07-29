@@ -635,7 +635,7 @@ class _MultiDropdownState<T extends Object> extends State<MultiDropdown<T>> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(option.label, style: chipDecoration.labelStyle),
+          _buildChipLabel(option.label, chipDecoration),
           const SizedBox(width: 4),
           InkWell(
             onTap: () {
@@ -650,6 +650,27 @@ class _MultiDropdownState<T extends Object> extends State<MultiDropdown<T>> {
         ],
       ),
     );
+  }
+
+  Widget _buildChipLabel(String label, ChipDecoration chipDecoration) {
+    final maxLines = chipDecoration.maxLines;
+    final textWidget = Text(
+      label,
+      style: chipDecoration.labelStyle,
+      maxLines: maxLines,
+      overflow: maxLines == 1 ? TextOverflow.ellipsis : null,
+    );
+
+    if (maxLines == 1) {
+      return Flexible(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: textWidget,
+        ),
+      );
+    }
+
+    return textWidget;
   }
 
   BorderRadius? _getFieldBorderRadius() {
