@@ -261,9 +261,6 @@ class ChipDecoration {
   /// [borderRadius] is the border radius of the chip.
   ///
   /// [wrap] is whether to wrap or not.
-  ///
-  /// [maxLines] is the maximum number of lines for the chip label text.
-  /// The default value is 1. When set to 1, the text will be horizontally scrollable if it overflows.
   const ChipDecoration({
     this.deleteIcon,
     this.backgroundColor = const Color(0xFFE0E0E0),
@@ -274,7 +271,6 @@ class ChipDecoration {
     this.labelStyle,
     this.borderRadius = const BorderRadius.all(Radius.circular(12)),
     this.wrap = true,
-    this.maxLines = 1,
   });
 
   /// The icon to display for deleting a chip.
@@ -306,10 +302,4 @@ class ChipDecoration {
   /// If true, the chips will wrap to the next line when they reach the end of the row.
   /// If false, the chips will not wrap and will be displayed in a single line, scrolling horizontally if necessary.
   final bool wrap;
-
-  /// The maximum number of lines for the chip label text.
-  ///
-  /// The default value is 1. When set to 1, the text will be horizontally scrollable if it overflows.
-  /// Set to null to allow unlimited lines.
-  final int? maxLines;
 }

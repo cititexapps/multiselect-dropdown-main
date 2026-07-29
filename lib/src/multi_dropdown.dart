@@ -94,6 +94,7 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
     this.autovalidateMode = AutovalidateMode.disabled,
     this.singleSelect = false,
     required this.baseStyle,
+    this.singleSelectMaxLines,
     this.itemSeparator,
     this.controller,
     this.validator,
@@ -144,6 +145,7 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
     this.autovalidateMode = AutovalidateMode.disabled,
     this.singleSelect = false,
     required this.baseStyle,
+    this.singleSelectMaxLines,
     this.itemSeparator,
     this.controller,
     this.validator,
@@ -202,6 +204,12 @@ class MultiDropdown<T extends Object> extends StatefulWidget {
   final MultiSelectController<T>? controller;
 
   final TextStyle baseStyle;
+
+  /// The maximum number of lines for the single select displayed text.
+  ///
+  /// If set to 1, the text will be horizontally scrollable.
+  /// If null, the text will not be limited.
+  final int? singleSelectMaxLines;
 
   /// The maximum number of selections allowed.
   final int maxSelections;
@@ -579,7 +587,21 @@ class _MultiDropdownState<T extends Object> extends State<MultiDropdown<T>> {
     final selectedOptions = _dropdownController.selectedItems;
 
     if (widget.singleSelect) {
-      return Text(selectedOptions.first.label, style: widget.baseStyle);
+      final textWidget = Text(
+        selectedOptions.first.label,
+        style: widget.baseStyle,
+        maxLines: widget.singleSelectMaxLines,
+        overflow: widget.singleSelectMaxLines == 1 ? TextOverflow.ellipsis : null,
+      );
+
+      if (widget.singleSelectMaxLines == 1) {
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: textWidget,
+        );
+      }
+
+      return textWidget;
     }
 
     return _buildSelectedItems(selectedOptions);
@@ -635,7 +657,7 @@ class _MultiDropdownState<T extends Object> extends State<MultiDropdown<T>> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildChipLabel(option.label, chipDecoration),
+          Text(option.label, style: chipDecoration.labelStyle),
           const SizedBox(width: 4),
           InkWell(
             onTap: () {
@@ -650,27 +672,6 @@ class _MultiDropdownState<T extends Object> extends State<MultiDropdown<T>> {
         ],
       ),
     );
-  }
-
-  Widget _buildChipLabel(String label, ChipDecoration chipDecoration) {
-    final maxLines = chipDecoration.maxLines;
-    final textWidget = Text(
-      label,
-      style: chipDecoration.labelStyle,
-      maxLines: maxLines,
-      overflow: maxLines == 1 ? TextOverflow.ellipsis : null,
-    );
-
-    if (maxLines == 1) {
-      return Flexible(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: textWidget,
-        ),
-      );
-    }
-
-    return textWidget;
   }
 
   BorderRadius? _getFieldBorderRadius() {
